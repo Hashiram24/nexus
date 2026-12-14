@@ -1,0 +1,6 @@
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import AdminDashboard from '@/pages/AdminDashboard'; import AdminOrders from '@/pages/AdminOrders'; import AdminPayments from '@/pages/AdminPayments'; import AdminProducts from '@/pages/AdminProducts'; import AdminAccounts from '@/pages/AdminAccounts'; import AdminAudit from '@/pages/AdminAudit'; import AdminSettings from '@/pages/AdminSettings'; import ProfilePage from '@/pages/ProfilePage'; import NotificationsPage from '@/pages/NotificationsPage'; import AuthPage from '@/pages/AuthPage';
+const router=createBrowserRouter([
+{path:'/',element:<Navigate to='/admin/dashboard' replace/>},{path:'/login',element:<AuthPage mode='login'/>},{path:'/register',element:<AuthPage mode='register'/>},
+{path:'/admin/dashboard',element:<AdminDashboard/>},{path:'/admin/orders',element:<AdminOrders/>},{path:'/admin/payments',element:<AdminPayments/>},{path:'/admin/products',element:<AdminProducts/>},{path:'/admin/accounts',element:<AdminAccounts/>},{path:'/admin/audit',element:<AdminAudit/>},{path:'/admin/settings',element:<AdminSettings/>},
+{path:'/profile',element:<ProfilePage/>},{path:'/notifications',element:<NotificationsPage/>},{path:'/unauthorized',element:<Navigate to='/admin/dashboard' replace/>},{path:'*',element:<Navigate to='/admin/dashboard' replace/>}]); export default router;
